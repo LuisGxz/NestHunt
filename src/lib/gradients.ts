@@ -18,6 +18,8 @@ const GRADIENTS: Record<string, string> = {
 
 const FALLBACK = "linear-gradient(140deg,#E0CDBB 0%,#B89476 55%,#7E5B3C 100%)";
 
+export const GRADIENT_KEYS = Object.keys(GRADIENTS);
+
 export function gradientFor(key: string): string {
   return GRADIENTS[key] ?? FALLBACK;
 }

@@ -50,9 +50,12 @@ Vara de calidad: **FinPulse** (/about, demo guiada, i18n, E2E estricto). Cada fa
 - [x] Screenshots 390/768/1280 verificados (galería, specs, mapa, contacto). 0 console.error.
 - **Screenshot recipe (headless-shell de esta máquina):** esperar ~5s (tiles), fullPage, browser fresco por proceso, SIN listeners. Ver `scripts/shots.mjs`.
 
-## Fase 7 — Auth UI + favoritos + publicar
-- [ ] Login/registro (orientador), página de guardados, panel agent para publicar/editar propiedad (form con upload de fotos por URL/placeholder).
-- [ ] RBAC visible: agent ve "Mis propiedades"; user ve "Guardados".
+## Fase 7 — Auth UI + favoritos + publicar ✅
+- [x] `/login` orientador (qué es + roles + tip cross-rol + quick-fill demo) con login/registro, errores por campo. `/saved` (gating auth, grid favoritos, empty que enseña).
+- [x] Panel agent `/agent` (listings, badge draft/published, editar/borrar) + `/agent/new` y `/agent/[id]/edit` con `PropertyForm` (secciones, **LocationPicker** Leaflet click/drag, amenities, fotos-gradiente, status).
+- [x] RBAC visible (agent ve "Mis propiedades", user ve "Guardados"); ownership en edit (403/redirect ajenas). Flujo verificado funcionalmente (login→dashboard→form, 0 errores).
+- [x] Screenshots 390/desktop verificados (login, saved, agent, new form).
+- **Fix clave:** `scripts/shots.mjs` fallaba por **MSYS path conversion** del arg `/ruta` (git-bash lo volvía ruta Windows → URL inválida → captura en blanco). Solución: `MSYS_NO_PATHCONV=1` (en `npm run shots`). Era la causa real de todos los "blancos", no GPU/listeners.
 
 ## Fase 8 — Capa de Demo Guiada + /about
 - [ ] Login orientador, badge de rol (qué puede/no), tour coach-marks por rol, panel "Cómo explorar", empty states que enseñan, hint cross-rol ("publica como agent y búscala en el mapa como user").
