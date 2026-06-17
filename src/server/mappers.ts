@@ -72,13 +72,13 @@ export function toPublicUser(doc: {
   name: string;
   email: string;
   role: PublicUser["role"];
-  agentTitle?: string;
+  agentTitle?: string | null;
 }): PublicUser {
   return {
     id: id(doc._id),
     name: doc.name,
     email: doc.email,
     role: doc.role,
-    agentTitle: doc.agentTitle,
+    agentTitle: doc.agentTitle ?? undefined,
   };
 }

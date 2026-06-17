@@ -19,7 +19,7 @@ export interface PaginatedProperties {
  * a `$geoWithin` clause backed by the 2dsphere index; everything else is a
  * plain indexed match. Only published listings are returned to the public.
  */
-function buildFilter(params: PropertySearch): QueryFilter<PropertyDoc> {
+export function buildFilter(params: PropertySearch): QueryFilter<PropertyDoc> {
   const filter: Record<string, unknown> = { status: "published" };
 
   const { swLng, swLat, neLng, neLat } = params;

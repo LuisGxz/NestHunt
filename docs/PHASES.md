@@ -19,11 +19,11 @@ Vara de calidad: **FinPulse** (/about, demo guiada, i18n, E2E estricto). Cada fa
 - [x] DTOs/validación Zod (`server/dto/property.dto`). Repositories (`property` con geo-query `$geoWithin $box` + paginación + sort; `favorite` idempotente). Mapper a DTO.
 - [x] Seed script: 25 propiedades realistas (Asheville NC, coords por barrio) + 3 usuarios demo (2 agents + user). `npm run seed` (carga real diferida a Atlas, Fase 10). Build + lint verdes.
 
-## Fase 2 — Auth (JWT + RBAC)
-- [ ] Register/login: bcrypt, JWT firmado con `jose`, cookie httpOnly. Logout.
-- [ ] Helper `getSession()` server-side + `requireRole`. Middleware de rutas protegidas.
-- [ ] Route handlers `/api/auth/*` con errores legibles (Zod → mensajes por campo).
-- [ ] Tests: hash/verify, emisión/validación JWT, RBAC.
+## Fase 2 — Auth (JWT + RBAC) ✅
+- [x] Register/login: bcrypt (timing-safe compare), JWT `jose` HS256 7d, cookie httpOnly. Logout.
+- [x] `lib/jwt` (sign/verify), `lib/auth` (getSession/requireSession/requireRole, AuthError con fields), `lib/api` (envelope `{error:{message,fields}}` + `handle` que mapea Zod/Auth/500).
+- [x] Route handlers `/api/auth/{register,login,logout,me}` con errores legibles por campo.
+- [x] Tests (13): JWT round-trip/tamper/garbage, bcrypt, validación DTO, geo-filter. Build+lint verdes.
 
 ## Fase 3 — API de propiedades y favoritos
 - [ ] `GET /api/properties` (geo bbox + filtros + paginación), `GET /api/properties/:id`.
