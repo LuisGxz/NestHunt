@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { Plus, Pencil, Trash2, Building2, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "@/components/providers/auth-provider";
 import { useCopy, useLang } from "@/components/providers/language-provider";
+import { useTour } from "@/components/providers/tour-provider";
+import { AGENT_TOUR } from "@/lib/demo-content";
 import { apiFetch } from "@/lib/api-client";
 import { Photo } from "@/components/ui/photo";
 import { CardSkeletonGrid } from "@/components/search/card-skeleton";
@@ -24,12 +26,20 @@ export default function AgentPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const { start } = useTour();
 
   useEffect(() => {
     if (!authLoading && (!user || user.role !== "agent")) {
       router.replace("/login?from=/agent");
     }
   }, [authLoading, user, router]);
+
+  // First-visit tour once listings have rendered.
+  useEffect(() => {
+    if (loading || user?.role !== "agent") return;
+    const id = setTimeout(() => start("agent", AGENT_TOUR[lang]), 700);
+    return () => clearTimeout(id);
+  }, [loading, user, start, lang]);
 
   // Retry handler (event-driven) — may reset loading synchronously.
   const load = () => {
@@ -84,6 +94,7 @@ export default function AgentPage() {
         </div>
         <Link
           href="/agent/new"
+          data-tour="new-listing"
           className="flex items-center gap-1.5 rounded-full bg-coral-500 px-4 py-2.5 text-sm font-bold text-white transition-all hover:bg-coral-600 active:scale-[0.98]"
         >
           <Plus className="h-4 w-4" />
@@ -112,9 +123,10 @@ export default function AgentPage() {
         />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((p) => (
+          {items.map((p, i) => (
             <div
               key={p.id}
+              data-tour={i === 0 ? "listing-card" : undefined}
               className="overflow-hidden rounded-3xl border border-sand-200 bg-white"
             >
               <Link href={`/property/${p.id}`} className="block">

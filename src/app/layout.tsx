@@ -3,6 +3,8 @@ import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers/providers";
 import { Header } from "@/components/layout/header";
+import { CoachMark } from "@/components/ui/coach-mark";
+import { HelpLauncher } from "@/components/layout/help-launcher";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -36,6 +38,8 @@ export default function RootLayout({
         <Providers>
           <Header />
           {children}
+          <CoachMark />
+          <HelpLauncher />
         </Providers>
       </body>
     </html>

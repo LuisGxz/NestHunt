@@ -57,9 +57,10 @@ Vara de calidad: **FinPulse** (/about, demo guiada, i18n, E2E estricto). Cada fa
 - [x] Screenshots 390/desktop verificados (login, saved, agent, new form).
 - **Fix clave:** `scripts/shots.mjs` fallaba por **MSYS path conversion** del arg `/ruta` (git-bash lo volvía ruta Windows → URL inválida → captura en blanco). Solución: `MSYS_NO_PATHCONV=1` (en `npm run shots`). Era la causa real de todos los "blancos", no GPU/listeners.
 
-## Fase 8 — Capa de Demo Guiada + /about
-- [ ] Login orientador, badge de rol (qué puede/no), tour coach-marks por rol, panel "Cómo explorar", empty states que enseñan, hint cross-rol ("publica como agent y búscala en el mapa como user").
-- [ ] `/about` pública a paridad FinPulse (bilingüe): lead+chips+botones+credenciales · Alcance · Arquitectura+diagrama · Tabla de patrones · Auth/seguridad · Integridad/dominio · Mapas/geo · Performance · Testing · Trade-offs + link a TECHNICAL.md.
+## Fase 8 — Capa de Demo Guiada + /about ✅
+- [x] 6 piezas: login orientador (F7) · `RoleBadge` "Demo · {rol}" con can/can't (RBAC) · tour coach-marks por rol (`TourProvider`+`CoachMark` spotlight, auto-arranque, replay) en search y /agent · panel "Cómo explorar" (`HelpLauncher`, aha cross-rol primero + escenarios + replay) · empty states que enseñan (F7) · hint cross-rol.
+- [x] `/about` pública a paridad FinPulse (bilingüe): lead+chips+botones+credenciales · Alcance · Arquitectura+diagrama · Tabla de patrones · Auth/seguridad · Integridad/dominio · Mapas/geo · Performance · Testing · Trade-offs + link a TECHNICAL.md.
+- [x] Verificado funcional+visual (tour spotlight, role badge, help panel, /about). lucide v1 sin icono `Github` → `Code2`. Tour usa `data-tour` + auto-start con delay (sin set-state-in-effect).
 
 ## Fase 9 — Pulido + tests + docs
 - [ ] Responsive real 3 breakpoints (screenshots Playwright), animaciones, microdetalles, 0 console.error.

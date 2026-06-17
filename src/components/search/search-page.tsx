@@ -6,6 +6,8 @@ import { List, MapIcon, SearchX } from "lucide-react";
 import { apiFetch } from "@/lib/api-client";
 import { useIsDesktop } from "@/lib/use-media-query";
 import { useLang } from "@/components/providers/language-provider";
+import { useTour } from "@/components/providers/tour-provider";
+import { SEARCH_TOUR } from "@/lib/demo-content";
 import type { MapBounds } from "@/components/map/property-map";
 import { FilterBar } from "./filter-bar";
 import { PropertyCard } from "./property-card";
@@ -52,6 +54,14 @@ export function SearchPage({ initial }: { initial: SearchResult }) {
 
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const reqRef = useRef(0);
+  const { start } = useTour();
+
+  // Auto-start the first-visit tour once the page (and map) have settled. The
+  // delayed call also keeps setState out of the synchronous effect body.
+  useEffect(() => {
+    const id = setTimeout(() => start("search", SEARCH_TOUR[lang]), 900);
+    return () => clearTimeout(id);
+  }, [start, lang]);
 
   const query = useMemo(
     () => buildSearchParams(filters, { bounds, page: 1, limit: LIMIT }),
@@ -109,7 +119,10 @@ export function SearchPage({ initial }: { initial: SearchResult }) {
   return (
     <main className="flex-1">
       {/* Filter bar */}
-      <div className="sticky top-[57px] z-40 border-b border-sand-200 bg-sand-50/95 backdrop-blur">
+      <div
+        data-tour="filters"
+        className="sticky top-[57px] z-40 border-b border-sand-200 bg-sand-50/95 backdrop-blur"
+      >
         <div className="mx-auto max-w-7xl overflow-x-auto px-4 py-3 sm:px-6">
           <FilterBar
             filters={filters}
@@ -151,13 +164,17 @@ export function SearchPage({ initial }: { initial: SearchResult }) {
             ) : (
               <>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  {items.map((p) => (
-                    <PropertyCard
+                  {items.map((p, i) => (
+                    <div
                       key={p.id}
-                      property={p}
-                      hovered={hoveredId === p.id}
-                      onHover={setHoveredId}
-                    />
+                      data-tour={i === 0 ? "first-card" : undefined}
+                    >
+                      <PropertyCard
+                        property={p}
+                        hovered={hoveredId === p.id}
+                        onHover={setHoveredId}
+                      />
+                    </div>
                   ))}
                 </div>
                 {page < pages && (
@@ -178,6 +195,7 @@ export function SearchPage({ initial }: { initial: SearchResult }) {
 
           {/* Map column */}
           <section
+            data-tour="map"
             className={`${mobileView === "list" ? "hidden" : "block"} lg:block`}
           >
             <div className="nh-map-isolate sticky top-[120px] h-[calc(100vh-150px)] min-h-[420px] overflow-hidden rounded-3xl border border-sand-200">

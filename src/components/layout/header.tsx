@@ -6,6 +6,7 @@ import { Home, Heart, LogOut, Building2, ChevronDown } from "lucide-react";
 import { useAuth } from "@/components/providers/auth-provider";
 import { useCopy } from "@/components/providers/language-provider";
 import { LangToggle } from "@/components/ui/lang-toggle";
+import { RoleBadge } from "@/components/layout/role-badge";
 import type { Dict } from "@/lib/i18n";
 
 const COPY: Dict<{
@@ -86,6 +87,7 @@ export function Header() {
             {t.about}
           </Link>
 
+          <RoleBadge />
           <LangToggle />
 
           {user ? (
