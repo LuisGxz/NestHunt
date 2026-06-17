@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# E2E / Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/.playwright/

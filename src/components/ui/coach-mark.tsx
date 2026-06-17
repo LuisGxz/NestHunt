@@ -56,23 +56,27 @@ export function CoachMark() {
 
   const last = index === steps.length - 1;
 
-  // Card placement: below the target if there's room, otherwise above; centered
-  // when the target is missing.
+  // Card placement: keep the card fully on-screen. Prefer just below the
+  // target, then just above; otherwise clamp into the viewport (handles tall
+  // targets near the top, like the map column).
   let cardStyle: React.CSSProperties = {
     top: "50%",
     left: "50%",
     transform: "translate(-50%, -50%)",
   };
   if (rect) {
-    const below = rect.top + rect.height + 16;
-    const placeBelow = below < window.innerHeight - 220;
-    const left = Math.min(
-      Math.max(12, rect.left),
-      window.innerWidth - 332,
-    );
-    cardStyle = placeBelow
-      ? { top: below, left }
-      : { top: Math.max(12, rect.top - 16), left, transform: "translateY(-100%)" };
+    const CARD_W = 320;
+    const CARD_H = 220; // estimate for clamping
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const left = Math.min(Math.max(12, rect.left), Math.max(12, vw - CARD_W - 12));
+    const below = rect.top + rect.height + 12;
+    const above = rect.top - CARD_H - 12;
+    let top: number;
+    if (below + CARD_H < vh) top = below;
+    else if (above > 12) top = above;
+    else top = Math.min(Math.max(12, rect.top), vh - CARD_H - 12);
+    cardStyle = { top: Math.max(12, top), left };
   }
 
   return (
@@ -93,12 +97,12 @@ export function CoachMark() {
         <div className="absolute inset-0 bg-earth-900/55" />
       )}
 
-      {/* Click-catcher to skip on backdrop click */}
-      <button
+      {/* Click-catcher to skip on backdrop click (decorative; keyboard users
+          use the Skip/close button on the card) */}
+      <div
         className="absolute inset-0 h-full w-full cursor-default"
-        aria-label={t.skip}
         onClick={skip}
-        tabIndex={-1}
+        role="presentation"
       />
 
       {/* Step card */}

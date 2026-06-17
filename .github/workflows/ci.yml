@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      # Build needs env vars present (validated by lib/env). DB is not contacted
+      # at build time, so placeholders are fine for compiling.
+      - run: npm run build
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/ci
+          JWT_SECRET: ci-build-secret-ci-build-secret-0123456789abcd
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000

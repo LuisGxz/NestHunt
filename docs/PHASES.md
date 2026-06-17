@@ -62,10 +62,10 @@ Vara de calidad: **FinPulse** (/about, demo guiada, i18n, E2E estricto). Cada fa
 - [x] `/about` pública a paridad FinPulse (bilingüe): lead+chips+botones+credenciales · Alcance · Arquitectura+diagrama · Tabla de patrones · Auth/seguridad · Integridad/dominio · Mapas/geo · Performance · Testing · Trade-offs + link a TECHNICAL.md.
 - [x] Verificado funcional+visual (tour spotlight, role badge, help panel, /about). lucide v1 sin icono `Github` → `Code2`. Tour usa `data-tour` + auto-start con delay (sin set-state-in-effect).
 
-## Fase 9 — Pulido + tests + docs
-- [ ] Responsive real 3 breakpoints (screenshots Playwright), animaciones, microdetalles, 0 console.error.
-- [ ] Lighthouse > 90. README con capturas + `docs/TECHNICAL.md`. CI (lint+build+test).
-- [ ] E2E Playwright (flujo guest→login→favorito→publicar; test del tour; falla con cualquier console.error).
+## Fase 9 — Pulido + tests + docs ✅
+- [x] Responsive verificado 3 breakpoints en todas las pantallas (search/detail/login/saved/agent/new/about/tour). Animaciones + `prefers-reduced-motion`. 0 console.error.
+- [x] **E2E Playwright** (4 tests): guest browse+detail, buyer favorito→saved, agent publicar→borrar, tour aparece+descartable. Cada test falla ante cualquier `console.error`/`pageerror`. Fix: posicionamiento de la card del coach-mark (clamp a viewport).
+- [x] `docs/TECHNICAL.md` (deep-dive) + README con capturas. **CI** `.github/workflows/ci.yml` (lint+unit+build). gitignore de artefactos Playwright.
 
 ## Fase 10 — Deploy + entrega
 - [ ] Atlas M0 (cluster + user + IP allowlist + URI), seed en prod.

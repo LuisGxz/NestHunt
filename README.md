@@ -4,6 +4,24 @@ Real-estate portal with **interactive map search**, geospatial filtering, and sa
 
 Part of [Luis Chiquito Vera's portfolio](https://luisgxz.github.io/portfolio/). Bilingual EN/ES.
 
+🔗 **Live demo:** _deploying to Vercel_ · **About this project:** `/about`
+
+![Split-view search](docs/screenshots/search-desktop.png)
+
+## Features
+
+- 🗺️ **Split-view search** — listing cards + interactive map synced on hover; search re-runs as you pan/zoom the map (geospatial `$geoWithin`).
+- 🔎 **Filters** — buy/rent, price, beds, property type, amenities; server-side pagination + load-more.
+- 🏡 **Immersive listing detail** — gallery, specs, description, neighborhood map.
+- ❤️ **Favorites** — save listings (optimistic), revisit on the Saved page.
+- 🧑‍💼 **Agent dashboard** — publish/edit/delete listings, set location by dropping a map pin, draft vs published.
+- 🔐 **JWT auth + RBAC** — buyers vs agents; ownership enforced server-side.
+- 🌎 **Bilingual EN/ES**, responsive, with a role-aware guided demo (orienting login, role badge, coach-mark tour, “how to explore”).
+
+|  Listing detail | Guided tour | About |
+|---|---|---|
+| ![Detail](docs/screenshots/detail-desktop.png) | ![Tour](docs/screenshots/tour-desktop.png) | ![About](docs/screenshots/about-desktop.png) |
+
 ## Stack
 
 | Layer | Tech |

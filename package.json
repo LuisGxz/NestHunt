@@ -10,7 +10,8 @@
     "seed": "tsx scripts/seed.ts",
     "shots": "MSYS_NO_PATHCONV=1 node scripts/shots.mjs",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
