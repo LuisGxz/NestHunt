@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Providers } from "@/components/providers/providers";
+import { Header } from "@/components/layout/header";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -31,7 +33,10 @@ export default function RootLayout({
       className={`${jakarta.variable} ${monoCode.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-sand-50 text-earth-900">
-        {children}
+        <Providers>
+          <Header />
+          {children}
+        </Providers>
       </body>
     </html>
   );

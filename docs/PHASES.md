@@ -31,11 +31,11 @@ Vara de calidad: **FinPulse** (/about, demo guiada, i18n, E2E estricto). Cada fa
 - [x] Favoritos: `GET /api/favorites` (items), `GET /api/favorites/ids`, `POST /api/favorites`, `DELETE /api/favorites/[id]` (upsert idempotente).
 - [x] 11 rutas compilan; servicios con capas limpias. (Tests de servicio con DB → cubiertos por E2E en prod, Fase 10.)
 
-## Fase 4 — Frontend foundation
-- [ ] LanguageProvider (EN/ES a mano, localStorage, navigator.language) + LangToggle.
-- [ ] AuthProvider (sesión cliente), api client con manejo de errores tipado (api-error).
-- [ ] Header/layout con paleta NestHunt, fuentes, favicon propio.
-- [ ] Estados base: skeletons, empty, error con retry. Respeta prefers-reduced-motion.
+## Fase 4 — Frontend foundation ✅
+- [x] `LanguageProvider` (EN/ES, localStorage, `navigator.language`, sin hydration mismatch) + `useCopy` + `LangToggle`. Helpers `formatPrice/Number`.
+- [x] `AuthProvider` (me/login/register/logout) + `FavoritesProvider` (ids + toggle optimista) + `api-client` (`ApiError` con fields, `isInfra`).
+- [x] Header sticky con paleta, avatar+menú rol, nav (Saved/About/My listings), favicon (pendiente icono propio → Fase 9). Layout envuelve Providers+Header.
+- [x] Primitivas: `Photo` (gradiente sin layout shift), `Skeleton`, `Spinner`, `EmptyState`, `ErrorState`. `prefers-reduced-motion` global. Build verde, home 200.
 
 ## Fase 5 — Pantalla 1: Búsqueda split-view
 - [ ] Lista de cards (SSR inicial) + mapa Leaflet sincronizado (hover card ↔ pin).
