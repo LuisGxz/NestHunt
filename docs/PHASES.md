@@ -67,12 +67,13 @@ Vara de calidad: **FinPulse** (/about, demo guiada, i18n, E2E estricto). Cada fa
 - [x] **E2E Playwright** (4 tests): guest browse+detail, buyer favorito→saved, agent publicar→borrar, tour aparece+descartable. Cada test falla ante cualquier `console.error`/`pageerror`. Fix: posicionamiento de la card del coach-mark (clamp a viewport).
 - [x] `docs/TECHNICAL.md` (deep-dive) + README con capturas. **CI** `.github/workflows/ci.yml` (lint+unit+build). gitignore de artefactos Playwright.
 
-## Fase 10 — Deploy + entrega
-- [ ] Atlas M0 (cluster + user + IP allowlist + URI), seed en prod.
-- [ ] Vercel Hobby (conectar repo GitHub, env vars). Deploy.
-- [ ] E2E en producción (0 errores de consola). Card en `website/src/data/site.ts`.
-- [ ] Actualizar tabla de estado en el CLAUDE.md del workspace + memoria.
+## Fase 10 — Deploy + entrega (autónomo ✅ / manual ⏳)
+- [x] Repo GitHub público `LuisGxz/NestHunt` creado + push (rama master). **CI verde**.
+- [x] Card del portfolio actualizada (`website/src/data/site.ts`, stack real + source) — en "soon" hasta verificar prod.
+- [x] `docs/DEPLOY.md` con pasos manuales + `JWT_SECRET` generado.
+- [ ] ⏳ **Manual (usuario):** crear cluster **Atlas M0** + dar el URI · **Vercel** (importar repo + env vars + deploy). Ver `docs/DEPLOY.md`.
+- [ ] Tras eso (yo): seed en Atlas · **E2E en producción** (0 console.error) · flip card a "live" + URL · actualizar tabla del CLAUDE.md del workspace.
 
 ---
 
-### Estado actual: **Fase 0 en curso**
+### Estado actual: **Fases 0–9 ✅ · F10 autónomo ✅ · esperando deploy manual (Atlas + Vercel)**
