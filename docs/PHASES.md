@@ -9,16 +9,15 @@ Vara de calidad: **FinPulse** (/about, demo guiada, i18n, E2E estricto). Cada fa
 ## Fase 0 — Setup ✅
 - [x] Scaffold Next.js 16 (App Router, TS, Tailwind v4, src-dir, eslint, turbopack).
 - [x] CLAUDE.md + PHASES.md del proyecto.
-- [ ] Sistema de diseño en `globals.css` (paleta NestHunt + Plus Jakarta Sans + mono).
-- [ ] Estructura de carpetas (lib/db, lib/auth, models, server/services, server/repositories, components).
-- [ ] Deps: mongoose, bcryptjs, jose (JWT), zod, leaflet/react-leaflet, lucide-react, vitest.
-- [ ] `.env.local` + `.env.example`, `.gitignore` (ya cubre .env*), README inicial.
+- [x] Sistema de diseño en `globals.css` (paleta NestHunt + Plus Jakarta Sans + mono).
+- [x] Deps: mongoose, bcryptjs, jose (JWT), zod, leaflet/react-leaflet, lucide-react, vitest, tsx.
+- [x] `lib/env` (zod) + `lib/db` (Mongoose serverless-safe). `.env.local` + `.env.example`, README inicial. Build verde.
 
-## Fase 1 — Backend: datos y dominio
-- [ ] Conexión Mongoose con cache global (serverless-safe).
-- [ ] Modelos: `User` (role user/agent, passwordHash), `Property` (location GeoJSON Point + 2dsphere index, precio, hab, baños, sqft, tipo, amenities, fotos, agentId, status), `Favorite` (userId+propertyId único).
-- [ ] DTOs/validación Zod. Repositories (PropertyRepository con geo-query `$geoWithin`, paginación).
-- [ ] Seed script: ~30 propiedades realistas (Asheville NC, coords reales por barrio) + 2 usuarios demo. `npm run seed`.
+## Fase 1 — Backend: datos y dominio ✅
+- [x] Conexión Mongoose con cache global (serverless-safe) — `lib/db`.
+- [x] Modelos: `User`, `Property` (GeoJSON Point + `2dsphere`), `Favorite` (índice único user+property).
+- [x] DTOs/validación Zod (`server/dto/property.dto`). Repositories (`property` con geo-query `$geoWithin $box` + paginación + sort; `favorite` idempotente). Mapper a DTO.
+- [x] Seed script: 25 propiedades realistas (Asheville NC, coords por barrio) + 3 usuarios demo (2 agents + user). `npm run seed` (carga real diferida a Atlas, Fase 10). Build + lint verdes.
 
 ## Fase 2 — Auth (JWT + RBAC)
 - [ ] Register/login: bcrypt, JWT firmado con `jose`, cookie httpOnly. Logout.
