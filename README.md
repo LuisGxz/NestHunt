@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NestHunt 🏡
 
-## Getting Started
+Real-estate portal with **interactive map search**, geospatial filtering, and saved favorites. Browse homes for sale/rent on a split-view (cards ↔ map synced on hover), open immersive listing detail, and — as an agent — publish your own properties.
 
-First, run the development server:
+Part of [Luis Chiquito Vera's portfolio](https://luisgxz.github.io/portfolio/). Bilingual EN/ES.
+
+## Stack
+
+| Layer | Tech |
+|-------|------|
+| Full-stack | Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind v4 |
+| API | Route Handlers (layered: route → service → repository) · Zod validation |
+| Database | MongoDB Atlas (Mongoose) · `2dsphere` geospatial index |
+| Maps | Leaflet + CARTO tiles (no API key) |
+| Auth | JWT (httpOnly cookie) · bcrypt · RBAC (`user` / `agent`) |
+| Deploy | Vercel (Hobby) + MongoDB Atlas M0 — free tier |
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # fill MONGODB_URI + JWT_SECRET
+npm run seed                 # load demo properties + users
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Demo accounts** — `agent@nesthunt.dev` (publishes listings) · `user@nesthunt.dev` (saves favorites) · password `Demo1234!`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+|---------|---------|
+| `npm run dev` | Dev server (Turbopack) |
+| `npm run build` / `npm start` | Production build / serve |
+| `npm run seed` | Seed Atlas with realistic data |
+| `npm test` | Vitest — geo-query, auth, favorites |
+| `npm run lint` | ESLint |
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [`docs/PHASES.md`](docs/PHASES.md) for build progress and `docs/TECHNICAL.md` for the architecture deep-dive.

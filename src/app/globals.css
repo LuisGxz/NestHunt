@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── NestHunt design system — warm / aspirational (Airbnb-like) ───────── */
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-code), ui-monospace, "JetBrains Mono", monospace;
+
+  --color-coral-50: #fdf5f1;
+  --color-coral-100: #fbe9e2;
+  --color-coral-500: #e07856;
+  --color-coral-600: #d96850;
+
+  --color-sand-50: #fcfaf7;
+  --color-sand-100: #f6f1ea;
+  --color-sand-200: #eae2d6;
+
+  --color-earth-400: #a39b8f;
+  --color-earth-500: #7e776d;
+  --color-earth-700: #56514a;
+  --color-earth-900: #33302b;
+
+  --color-sage-600: #73876d;
+
+  --color-background: var(--color-sand-50);
+  --color-foreground: var(--color-earth-900);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-sand-50);
+    color: var(--color-earth-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Tabular numbers for prices, codes, metrics */
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Stylized focus ring consistent with the palette */
+  :focus-visible {
+    outline: 2px solid var(--color-coral-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-coral-100);
+    color: var(--color-earth-900);
+  }
+  /* Custom scrollbar (where the browser allows) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-sand-200) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-sand-200);
+    border-radius: 999px;
+    border: 2px solid var(--color-sand-50);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
