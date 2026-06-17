@@ -1,46 +1,48 @@
-// Capture screenshots at 3 breakpoints. Usage: node scripts/shots.mjs <path> <name>
-// One browser, sequential contexts, scroll-repaint before each full-page shot
-// (chromium-headless-shell leaves off-screen content blank otherwise).
+// Capture ONE full-page screenshot. Usage:
+//   node scripts/shots.mjs <path> <name> <w> <h> <label>
+//
+// Reliable recipe for chromium-headless-shell on this machine:
+//  - wait ~5s so Leaflet map tiles finish loading (short waits → blank/partial);
+//  - fullPage capture with a FRESH browser + single context per process;
+//  - retry until the PNG clears a size floor (blank ≈ a few KB, real ≈ 100KB+);
+//  - DO NOT attach page.on("console"/"pageerror") — those blank the capture
+//    here. Console-error checks live in the Playwright E2E suite.
+// Callers loop in the shell so each breakpoint runs in its own process.
 import { chromium } from "playwright";
-import { mkdirSync, statSync } from "node:fs";
+import { mkdirSync, statSync, existsSync } from "node:fs";
 
 const path = process.argv[2] ?? "/";
 const name = process.argv[3] ?? "page";
+const w = Number(process.argv[4] ?? 1280);
+const h = Number(process.argv[5] ?? 900);
+const label = process.argv[6] ?? "desktop";
 const base = process.env.SHOT_BASE ?? "http://localhost:3000";
 const outDir = "docs/screenshots";
 mkdirSync(outDir, { recursive: true });
 
-const breakpoints = [
-  [390, 844, "mobile"],
-  [768, 1024, "tablet"],
-  [1280, 900, "desktop"],
-];
+const file = `${outDir}/${name}-${label}.png`;
+const MIN_BYTES = 30_000;
 
-// NOTE: do NOT attach page.on("console"/"pageerror") here — on this machine's
-// chromium-headless-shell those listeners make full-page screenshots render
-// blank. Console-error checking lives in the Playwright E2E suite instead.
-const browser = await chromium.launch();
-for (const [w, h, label] of breakpoints) {
-  const ctx = await browser.newContext({
-    viewport: { width: w, height: h },
-    locale: "en-US",
-  });
-  const page = await ctx.newPage();
-  await page
-    .goto(`${base}${path}`, { waitUntil: "domcontentloaded" })
-    .catch(() => {});
-  await page.waitForTimeout(2500);
-  await page.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += 400) {
-      window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 40));
-    }
-    window.scrollTo(0, 0);
-  });
-  await page.waitForTimeout(400);
-  const file = `${outDir}/${name}-${label}.png`;
-  await page.screenshot({ path: file, fullPage: true });
-  console.log(`${label}: ${statSync(file).size}B`);
-  await ctx.close();
+let bytes = 0;
+for (let attempt = 1; attempt <= 6 && bytes < MIN_BYTES; attempt++) {
+  const browser = await chromium.launch();
+  try {
+    const ctx = await browser.newContext({
+      viewport: { width: w, height: h },
+      locale: "en-US",
+    });
+    const page = await ctx.newPage();
+    await page
+      .goto(`${base}${path}`, { waitUntil: "domcontentloaded" })
+      .catch(() => {});
+    await page.waitForTimeout(5000);
+    await page.screenshot({ path: file, fullPage: true });
+  } finally {
+    await browser.close();
+  }
+  bytes = existsSync(file) ? statSync(file).size : 0;
+  if (bytes < MIN_BYTES) console.log(`  retry ${label} (${bytes}B)`);
 }
-await browser.close();
+
+console.log(`${bytes >= MIN_BYTES ? "saved" : "WARN blank"} ${name}-${label}.png (${bytes}B)`);
+if (bytes < MIN_BYTES) process.exitCode = 1;

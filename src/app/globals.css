@@ -98,6 +98,16 @@
   transform: scale(1.12);
   box-shadow: 0 4px 14px rgb(51 48 43 / 0.28);
 }
+/* Single location marker (detail neighborhood map) */
+.nh-loc-dot {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--color-coral-500);
+  border: 3px solid #fff;
+  box-shadow: 0 3px 10px rgb(51 48 43 / 0.3);
+}
 /* Keep Leaflet's internal high z-indexes from escaping over the sticky header */
 .nh-map-isolate {
   isolation: isolate;

@@ -44,9 +44,11 @@ Vara de calidad: **FinPulse** (/about, demo guiada, i18n, E2E estricto). Cada fa
 - [x] Screenshots 390/768/1280 verificados (split-view / 2-col / 1-col), 0 console.error. Datos reales vía Docker Mongo local + seed.
 - **Tooling:** `scripts/shots.mjs` (headless-shell de esta máquina: requiere scroll-repaint, fullPage, y SIN `page.on(console/pageerror)` o el render sale en blanco — console-errors se chequean en el E2E).
 
-## Fase 6 — Pantalla 2: Detalle de propiedad
-- [ ] Galería inmersiva, specs, descripción, mapa de zona con POIs, card de contacto sticky.
-- [ ] Guardar favorito, "Request a tour" (modal demo). SSR + metadata dinámica.
+## Fase 6 — Pantalla 2: Detalle de propiedad ✅
+- [x] `/property/[id]` SSR + `generateMetadata` dinámico + `notFound()`. Galería (facade grande + tiles + "+N"), specs, descripción, amenities, mapa de zona (pin coral, Leaflet) y card de contacto sticky.
+- [x] Guardar favorito (gating a /login), "Request a tour"/"Ask a question" → modal demo bilingüe. Draft solo visible para el dueño.
+- [x] Screenshots 390/768/1280 verificados (galería, specs, mapa, contacto). 0 console.error.
+- **Screenshot recipe (headless-shell de esta máquina):** esperar ~5s (tiles), fullPage, browser fresco por proceso, SIN listeners. Ver `scripts/shots.mjs`.
 
 ## Fase 7 — Auth UI + favoritos + publicar
 - [ ] Login/registro (orientador), página de guardados, panel agent para publicar/editar propiedad (form con upload de fotos por URL/placeholder).
