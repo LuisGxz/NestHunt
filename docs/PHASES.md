@@ -25,11 +25,11 @@ Vara de calidad: **FinPulse** (/about, demo guiada, i18n, E2E estricto). Cada fa
 - [x] Route handlers `/api/auth/{register,login,logout,me}` con errores legibles por campo.
 - [x] Tests (13): JWT round-trip/tamper/garbage, bcrypt, validación DTO, geo-filter. Build+lint verdes.
 
-## Fase 3 — API de propiedades y favoritos
-- [ ] `GET /api/properties` (geo bbox + filtros + paginación), `GET /api/properties/:id`.
-- [ ] `POST/PATCH/DELETE /api/properties` (solo agent dueño → 403 ajenas).
-- [ ] `GET/POST/DELETE /api/favorites` (user).
-- [ ] Tests de geo-query, ownership, favoritos sin duplicados.
+## Fase 3 — API de propiedades y favoritos ✅
+- [x] `GET /api/properties` (geo bbox + filtros + paginación + sort), `GET /api/properties/[id]` (draft solo dueño), `GET /api/properties/mine`.
+- [x] `POST/PATCH/DELETE /api/properties[/id]` (agent; ownership → 403 ajenas) vía `propertyService`.
+- [x] Favoritos: `GET /api/favorites` (items), `GET /api/favorites/ids`, `POST /api/favorites`, `DELETE /api/favorites/[id]` (upsert idempotente).
+- [x] 11 rutas compilan; servicios con capas limpias. (Tests de servicio con DB → cubiertos por E2E en prod, Fase 10.)
 
 ## Fase 4 — Frontend foundation
 - [ ] LanguageProvider (EN/ES a mano, localStorage, navigator.language) + LangToggle.

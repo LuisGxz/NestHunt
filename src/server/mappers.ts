@@ -12,9 +12,9 @@ type LeanProperty = {
   bedrooms: number;
   bathrooms: number;
   sqft: number;
-  lotAcres?: number;
-  yearBuilt?: number;
-  renovatedYear?: number;
+  lotAcres?: number | null;
+  yearBuilt?: number | null;
+  renovatedYear?: number | null;
   address: PropertyDTO["address"];
   location: { type: "Point"; coordinates: number[] };
   amenities?: string[];
@@ -50,9 +50,9 @@ export function toPropertyDTO(doc: LeanProperty): PropertyDTO {
     bedrooms: doc.bedrooms,
     bathrooms: doc.bathrooms,
     sqft: doc.sqft,
-    lotAcres: doc.lotAcres,
-    yearBuilt: doc.yearBuilt,
-    renovatedYear: doc.renovatedYear,
+    lotAcres: doc.lotAcres ?? undefined,
+    yearBuilt: doc.yearBuilt ?? undefined,
+    renovatedYear: doc.renovatedYear ?? undefined,
     address: doc.address,
     location: {
       type: "Point",
