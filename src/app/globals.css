@@ -65,6 +65,47 @@
   }
 }
 
+/* ── Leaflet price pins ───────────────────────────────────────────────── */
+.nh-pin-wrap {
+  transform: translate(-50%, -50%);
+}
+.nh-pin-pill {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-earth-900);
+  border: 1px solid var(--color-sand-200);
+  box-shadow: 0 2px 8px rgb(51 48 43 / 0.18);
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.nh-pin-pill:hover {
+  transform: scale(1.08);
+}
+.nh-pin-pill--active {
+  background: var(--color-earth-900);
+  color: #fff;
+  transform: scale(1.12);
+  box-shadow: 0 4px 14px rgb(51 48 43 / 0.28);
+}
+/* Keep Leaflet's internal high z-indexes from escaping over the sticky header */
+.nh-map-isolate {
+  isolation: isolate;
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

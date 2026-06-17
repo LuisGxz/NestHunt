@@ -37,10 +37,12 @@ Vara de calidad: **FinPulse** (/about, demo guiada, i18n, E2E estricto). Cada fa
 - [x] Header sticky con paleta, avatar+menú rol, nav (Saved/About/My listings), favicon (pendiente icono propio → Fase 9). Layout envuelve Providers+Header.
 - [x] Primitivas: `Photo` (gradiente sin layout shift), `Skeleton`, `Spinner`, `EmptyState`, `ErrorState`. `prefers-reduced-motion` global. Build verde, home 200.
 
-## Fase 5 — Pantalla 1: Búsqueda split-view
-- [ ] Lista de cards (SSR inicial) + mapa Leaflet sincronizado (hover card ↔ pin).
-- [ ] Filtros como chips/sliders (precio, hab, tipo, amenities). Mapa colapsable en móvil.
-- [ ] Buscar al mover el mapa (bbox). Paginación / infinite scroll.
+## Fase 5 — Pantalla 1: Búsqueda split-view ✅
+- [x] Lista de cards (SSR inicial vía server component) + mapa Leaflet (tiles CARTO, sin key) sincronizado hover card ↔ pin de precio.
+- [x] Filtros: segmentado Buy/Rent/All + popovers precio/hab/tipo/amenities (chips), contador, clear. Mapa colapsable en móvil (botón flotante list/map).
+- [x] Búsqueda al mover el mapa (bbox `$geoWithin`, debounce 280ms, stale-guard) + load-more. Mapa montado solo si visible (fix bounds 0 en móvil).
+- [x] Screenshots 390/768/1280 verificados (split-view / 2-col / 1-col), 0 console.error. Datos reales vía Docker Mongo local + seed.
+- **Tooling:** `scripts/shots.mjs` (headless-shell de esta máquina: requiere scroll-repaint, fullPage, y SIN `page.on(console/pageerror)` o el render sale en blanco — console-errors se chequean en el E2E).
 
 ## Fase 6 — Pantalla 2: Detalle de propiedad
 - [ ] Galería inmersiva, specs, descripción, mapa de zona con POIs, card de contacto sticky.

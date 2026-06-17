@@ -8,6 +8,11 @@
  */
 import mongoose from "mongoose";
 import { env } from "./env";
+// Side-effect imports: ensure all schemas are registered before any populate()
+// runs (otherwise Mongoose throws MissingSchemaError for refs like "User").
+import "@/server/models/user.model";
+import "@/server/models/property.model";
+import "@/server/models/favorite.model";
 
 type MongooseCache = {
   conn: typeof mongoose | null;
